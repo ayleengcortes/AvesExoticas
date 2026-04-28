@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alas Exóticas | Tu guía de aves de compañía</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fdf6ec;
+      --warm-white: #fffbf4;
+      --sage: #7a9e7e;
+      --sage-light: #a8c5ac;
+      --sage-dark: #4a7a4e;
+      --amber: #e8a830;
+      --amber-light: #f5c96a;
+      --coral: #d4694a;
+      --brown: #6b4226;
+      --brown-light: #c4956a;
+      --charcoal: #2a2a2a;
+      --level1: #4caf50;
+      --level2: #ffc107;
+      --level3: #ff9800;
+      --level4: #f44336;
+      --shadow: 0 20px 60px rgba(0,0,0,0.08);
+      --shadow-hover: 0 30px 80px rgba(0,0,0,0.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ═══ HERO ═══ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(160deg, #1a3a2a 0%, #2d5a3d 40%, #1a3a2a 100%);
+    }
+
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(122,158,126,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(232,168,48,0.1) 0%, transparent 40%),
+        radial-gradient(circle at 60% 80%, rgba(122,158,126,0.1) 0%, transparent 40%);
+    }
+
+    /* Floating feathers */
+    .feather {
+      position: absolute;
+      opacity: 0.15;
+      animation: floatFeather linear infinite;
+      font-size: 1.5rem;
+      pointer-events: none;
+    }
+    @keyframes floatFeather {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.15; }
+      90% { opacity: 0.15; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+      max-width: 900px;
+    }
+    .hero-label {
+      display: inline-block;
+      background: rgba(232,168,48,0.2);
+      border: 1px solid rgba(232,168,48,0.4);
+      color: var(--amber-light);
+      padding: 6px 20px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease forwards;
+      opacity: 0;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 0.95;
+      letter-spacing: -2px;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+      opacity: 0;
+    }
+    .hero h1 span {
+      color: var(--amber-light);
+      display: block;
+    }
+    .hero-sub {
+      color: rgba(255,255,255,0.65);
+      font-size: 1.1rem;
+      margin-top: 1.5rem;
+      font-weight: 300;
+      animation: fadeUp 0.8s ease 0.4s forwards;
+      opacity: 0;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s ease 0.6s forwards;
+      opacity: 0;
+    }
+    .btn-hero {
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+    .btn-hero-primary {
+      background: var(--amber);
+      color: var(--charcoal);
+    }
+    .btn-hero-primary:hover {
+      background: var(--amber-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(232,168,48,0.4);
+    }
+    .btn-hero-outline {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .btn-hero-outline:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: white;
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: fadeUp 1s ease 1s forwards;
+      opacity: 0;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.2); }
+    }
+
+    /* Photo strip floating in hero */
+    .hero-photos {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeUp 1s ease 0.8s forwards;
+      opacity: 0;
+    }
+    .hero-photo {
+      width: 320px;
+      height: 280px;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      transform: rotate(-3deg);
+      transition: transform 0.3s ease;
+    }
+    .hero-photo:nth-child(2) { transform: rotate(2deg); }
+    .hero-photo:hover { transform: rotate(0deg) scale(1.05); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ═══ LEVEL SELECTOR ═══ */
+    .level-section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--sage);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      color: var(--charcoal);
+      line-height: 1.15;
+      margin-bottom: 3rem;
+    }
+    .section-title span { color: var(--sage-dark); }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .level-card {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem 1.5rem;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: 2px solid transparent;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .level-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      border-radius: 24px 24px 0 0;
+    }
+    .level-card.l1::before { background: var(--level1); }
+    .level-card.l2::before { background: var(--level2); }
+    .level-card.l3::before { background: var(--level3); }
+    .level-card.l4::before { background: var(--level4); }
+    .level-card:hover, .level-card.active {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
+    .level-card.l1:hover, .level-card.l1.active { border-color: var(--level1); }
+    .level-card.l2:hover, .level-card.l2.active { border-color: var(--level2); }
+    .level-card.l3:hover, .level-card.l3.active { border-color: var(--level3); }
+    .level-card.l4:hover, .level-card.l4.active { border-color: var(--level4); }
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .l1 .level-badge { background: #e8f5e9; color: #2e7d32; }
+    .l2 .level-badge { background: #fff8e1; color: #f57f17; }
+    .l3 .level-badge { background: #fff3e0; color: #e65100; }
+    .l4 .level-badge { background: #ffebee; color: #b71c1c; }
+    .level-emoji { font-size: 2.5rem; display: block; margin-bottom: 0.75rem; }
+    .level-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .level-card p {
+      font-size: 0.85rem;
+      color: #777;
+      line-height: 1.5;
+    }
+    .level-birds-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 1rem;
+    }
+    .level-bird-tag {
+      background: var(--cream);
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #666;
+    }
+
+    /* ═══ BIRD CONTENT PANEL ═══ */
+    .content-panel {
+      background: white;
+      border-radius: 40px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: all 0.5s ease;
+      max-height: 0;
+      opacity: 0;
+    }
+    .content-panel.open {
+      max-height: 5000px;
+      opacity: 1;
+    }
+    .panel-inner {
+      padding: 3rem;
+    }
+
+    /* Bird sub-nav */
+    .bird-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #f0ebe2;
+    }
+    .bird-tab {
+      padding: 8px 20px;
+      border-radius: 100px;
+      border: 1.5px solid #e0dbd2;
+      background: transparent;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      color: #666;
+    }
+    .bird-tab:hover, .bird-tab.active {
+      background: var(--charcoal);
+      border-color: var(--charcoal);
+      color: white;
+    }
+
+    /* Bird detail */
+    .bird-detail {
+      display: none;
+      animation: panelFade 0.4s ease forwards;
+    }
+    .bird-detail.show { display: block; }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .bird-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .bird-image-stack {
+      position: relative;
+    }
+    .bird-img-main {
+      width: 100%;
+      border-radius: 32px;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    }
+    .bird-img-float {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 45%;
+      border-radius: 20px;
+      aspect-ratio: 1;
+      object-fit: cover;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      border: 4px solid white;
+    }
+
+    .bird-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+    .bird-subtitle {
+      color: #999;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .bird-desc {
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .mutations-title {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--sage);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .mutations-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 1.5rem;
+    }
+    .mutation-chip {
+      background: linear-gradient(135deg, var(--cream), #f0ebe2);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--brown);
+      border: 1px solid #e8ddd0;
+      transition: all 0.2s ease;
+    }
+    .mutation-chip:hover {
+      background: var(--brown);
+      color: white;
+      border-color: var(--brown);
+    }
+
+    .info-pills {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .info-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--cream);
+      padding: 12px 20px;
+      border-radius: 16px;
+      min-width: 80px;
+    }
+    .info-pill .pill-icon { font-size: 1.2rem; margin-bottom: 4px; }
+    .info-pill .pill-label { font-size: 0.65rem; color: #999; text-transform: uppercase; letter-spacing: 1px; }
+    .info-pill .pill-value { font-size: 0.85rem; font-weight: 600; color: var(--charcoal); }
+
+    .tip-box {
+      background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+      border-left: 4px solid var(--sage);
+      padding: 1rem 1.2rem;
+      border-radius: 0 16px 16px 0;
+      font-size: 0.88rem;
+      color: #3a5a3a;
+      line-height: 1.6;
+      margin-top: 1rem;
+    }
+
+    /* ═══ CARE SECTION ═══ */
+    .care-section {
+      padding: 5rem 2rem;
+      background: linear-gradient(180deg, var(--cream) 0%, white 100%);
+    }
+    .care-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .care-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .care-card {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+    .care-card:hover { transform: translateY(-6px); }
+    .care-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .care-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+    .food-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.75rem; }
+    .food-ok {
+      background: #e8f5e9;
+      color: #2e7d32;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .food-no {
+      background: #ffebee;
+      color: #c62828;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    /* ═══ PHOTO GALLERY ═══ */
+    .gallery-section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .gallery-masonry {
+      columns: 4;
+      column-gap: 1.2rem;
+      margin-top: 2rem;
+    }
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 1.2rem;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .gallery-item:hover { transform: scale(1.02); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .gallery-caption {
+      padding: 10px 14px;
+      background: white;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #777;
+    }
+
+    /* ═══ NOMBRES ═══ */
+    .names-section {
+      padding: 5rem 2rem;
+      background: linear-gradient(160deg, #1a3a2a 0%, #2d5a3d 100%);
+    }
+    .names-inner { max-width: 1100px; margin: 0 auto; }
+    .names-section .section-eyebrow { color: var(--amber-light); }
+    .names-section .section-title { color: white; }
+    .names-columns {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .names-group {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 1.5rem;
+    }
+    .names-group h4 {
+      color: var(--amber-light);
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    .name-item {
+      display: inline-block;
+      color: rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.05);
+      margin: 4px;
+      padding: 5px 14px;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 400;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .name-item:hover {
+      background: rgba(232,168,48,0.2);
+      color: var(--amber-light);
+    }
+    .names-tip {
+      margin-top: 1.5rem;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    /* ═══ REGISTRO ═══ */
+    .registro-section {
+      padding: 5rem 2rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .form-card {
+      background: white;
+      border-radius: 40px;
+      padding: 3rem;
+      box-shadow: var(--shadow);
+    }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 8px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 100px;
+      border: 1.5px solid #e8e0d5;
+      background: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--charcoal);
+      transition: all 0.25s ease;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: var(--sage);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(122,158,126,0.1);
+    }
+    .form-select {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 100px;
+      border: 1.5px solid #e8e0d5;
+      background: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--charcoal);
+      transition: all 0.25s ease;
+      cursor: pointer;
+      appearance: none;
+    }
+    .form-select:focus {
+      outline: none;
+      border-color: var(--sage);
+      background: white;
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      border-radius: 100px;
+      background: linear-gradient(135deg, var(--sage-dark), var(--sage));
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(74,122,78,0.3);
+    }
+    .form-feedback {
+      margin-top: 1.5rem;
+      padding: 1.2rem 1.5rem;
+      border-radius: 20px;
+      display: none;
+      animation: panelFade 0.4s ease;
+    }
+    .form-feedback.success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      display: block;
+    }
+    .form-feedback.error {
+      background: #ffebee;
+      color: #c62828;
+      display: block;
+    }
+    .ia-box {
+      margin-top: 1.5rem;
+      background: linear-gradient(135deg, #e8f5e9, var(--cream));
+      border-radius: 20px;
+      padding: 1.5rem;
+      display: none;
+      animation: panelFade 0.4s ease;
+    }
+    .ia-box.show { display: block; }
+    .ia-box-label {
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--sage-dark);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .ia-box p { color: #3a5a3a; font-size: 0.9rem; line-height: 1.6; }
+
+    /* ═══ FOOTER ═══ */
+    footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 3rem 2rem;
+      font-size: 0.85rem;
+    }
+    footer span { color: var(--amber-light); }
+
+    /* ═══ LIGHTBOX ═══ */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 16px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .lightbox-close:hover { background: rgba(255,255,255,0.3); }
+
+    /* ═══ RESPONSIVE ═══ */
+    @media (max-width: 1024px) {
+      .level-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-photos { display: none; }
+      .bird-layout { grid-template-columns: 1fr; }
+      .gallery-masonry { columns: 2; }
+      .names-columns { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .level-grid { grid-template-columns: 1fr; }
+      .care-grid { grid-template-columns: 1fr; }
+      .gallery-masonry { columns: 1; }
+      .names-columns { grid-template-columns: 1fr; }
+      .panel-inner { padding: 1.5rem; }
+    }
+
+    /* Sticky nav */
+    .sticky-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(253,246,236,0.9);
+      backdrop-filter: blur(20px);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      transform: translateY(-100%);
+      transition: transform 0.4s ease;
+    }
+    .sticky-nav.visible { transform: translateY(0); }
+    .sticky-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+    .sticky-logo span { color: var(--sage-dark); }
+    .sticky-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .sticky-links a {
+      color: #777;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .sticky-links a:hover { color: var(--charcoal); }
+  </style>
+</head>
+<body>
+
+<!-- Sticky Nav -->
+<nav class="sticky-nav" id="stickyNav">
+  <div class="sticky-logo">Alas <span>Exóticas</span></div>
+  <div class="sticky-links">
+    <a href="#niveles">Niveles</a>
+    <a href="#cuidados">Cuidados</a>
+    <a href="#galeria">Galería</a>
+    <a href="#nombres">Nombres</a>
+    <a href="#registro">Asesoría</a>
+  </div>
+</nav>
+
+<!-- Floating feathers -->
+<div class="hero">
+  <div class="hero-bg-grid"></div>
+  <!-- Feathers spawned by JS -->
+
+  <div class="hero-content">
+    <div class="hero-label">🪶 Guía completa de aves de compañía</div>
+    <h1>Alas<span>Exóticas</span></h1>
+    <p class="hero-sub">Desde canarios hasta guacamayos — encontrá tu compañero ideal<br>con nuestra guía por niveles de experiencia</p>
+    <div class="hero-cta">
+      <a href="#niveles" class="btn-hero btn-hero-primary">Descubrir mi nivel</a>
+      <a href="#galeria" class="btn-hero btn-hero-outline">Ver galería</a>
+    </div>
+  </div>
+
+  <!-- Photo strip -->
+  <div class="hero-photos">
+    <img class="hero-photo" src="lorosvarios.avif" alt="Varios loros">
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</div>
+
+<!-- ═══════════ NIVEL SECTION ═══════════ -->
+<section class="level-section" id="niveles">
+  <p class="section-eyebrow">¿Por dónde empezar?</p>
+  <h2 class="section-title">Elegí tu nivel<br>de <span>experiencia</span></h2>
+
+  <div class="level-grid">
+    <div class="level-card l1" data-level="1" onclick="selectLevel(1)">
+      <span class="level-badge">🟢 Nivel 1</span>
+      <span class="level-emoji">🐤</span>
+      <h3>Principiante</h3>
+      <p>Nunca tuviste un ave. Buscás algo tranquilo, de observación y fácil cuidado.</p>
+      <div class="level-birds-preview">
+        <span class="level-bird-tag">Canario</span>
+        <span class="level-bird-tag">Periquito</span>
+        <span class="level-bird-tag">Diamante</span>
+      </div>
+    </div>
+    <div class="level-card l2" data-level="2" onclick="selectLevel(2)">
+      <span class="level-badge">🟡 Nivel 2</span>
+      <span class="level-emoji">🐦</span>
+      <h3>Intermedio</h3>
+      <p>Ya sabés lo básico. Querés un ave más interactiva, cariñosa y con personalidad.</p>
+      <div class="level-birds-preview">
+        <span class="level-bird-tag">Ninfa</span>
+        <span class="level-bird-tag">Agapornis</span>
+        <span class="level-bird-tag">Cotorra</span>
+      </div>
+    </div>
+    <div class="level-card l3" data-level="3" onclick="selectLevel(3)">
+      <span class="level-badge">🟠 Nivel 3</span>
+      <span class="level-emoji">🦜</span>
+      <h3>Avanzado</h3>
+      <p>Tenés experiencia y tiempo. Querés un loro activo, hablador y desafiante.</p>
+      <div class="level-birds-preview">
+        <span class="level-bird-tag">Conuro</span>
+        <span class="level-bird-tag">Amazónico</span>
+        <span class="level-bird-tag">Eclecto</span>
+      </div>
+    </div>
+    <div class="level-card l4" data-level="4" onclick="selectLevel(4)">
+      <span class="level-badge">🔴 Nivel 4</span>
+      <span class="level-emoji">👑</span>
+      <h3>Experto</h3>
+      <p>Años de experiencia. Estás listo para un compromiso de décadas con un ave extraordinaria.</p>
+      <div class="level-birds-preview">
+        <span class="level-bird-tag">Yaco</span>
+        <span class="level-bird-tag">Guacamayo</span>
+        <span class="level-bird-tag">Cacatúa</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL NIVEL 1 -->
+  <div class="content-panel" id="panel-1">
+    <div class="panel-inner">
+      <div class="bird-tabs" id="tabs-1"></div>
+      <div id="birds-1"></div>
+    </div>
+  </div>
+
+  <!-- PANEL NIVEL 2 -->
+  <div class="content-panel" id="panel-2">
+    <div class="panel-inner">
+      <div class="bird-tabs" id="tabs-2"></div>
+      <div id="birds-2"></div>
+    </div>
+  </div>
+
+  <!-- PANEL NIVEL 3 -->
+  <div class="content-panel" id="panel-3">
+    <div class="panel-inner">
+      <div class="bird-tabs" id="tabs-3"></div>
+      <div id="birds-3"></div>
+    </div>
+  </div>
+
+  <!-- PANEL NIVEL 4 -->
+  <div class="content-panel" id="panel-4">
+    <div class="panel-inner">
+      <div class="bird-tabs" id="tabs-4"></div>
+      <div id="birds-4"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CARE SECTION ═══════════ -->
+<section class="care-section" id="cuidados">
+  <div class="care-inner">
+    <p class="section-eyebrow">Información esencial</p>
+    <h2 class="section-title">Cuidados que<br>toda ave <span>necesita</span></h2>
+    <div class="care-grid">
+      <div class="care-card">
+        <div class="care-icon">🍎</div>
+        <h3>Alimentos seguros</h3>
+        <p style="font-size:0.85rem;color:#777;margin-bottom:0.5rem">Frutas y verduras ideales para la mayoría de psitácidos:</p>
+        <div class="food-tags">
+          <span class="food-ok">🍎 Manzana s/semilla</span>
+          <span class="food-ok">🥕 Zanahoria</span>
+          <span class="food-ok">🥦 Brócoli</span>
+          <span class="food-ok">🍌 Plátano</span>
+          <span class="food-ok">🌽 Elote cocido</span>
+          <span class="food-ok">🍐 Pera</span>
+          <span class="food-ok">🍉 Sandía s/semilla</span>
+          <span class="food-ok">🌿 Perejil</span>
+        </div>
+      </div>
+      <div class="care-card">
+        <div class="care-icon">⛔</div>
+        <h3>Tóxicos prohibidos</h3>
+        <p style="font-size:0.85rem;color:#777;margin-bottom:0.5rem">Nunca ofrezcas estos alimentos a tu ave:</p>
+        <div class="food-tags">
+          <span class="food-no">🥑 Aguacate</span>
+          <span class="food-no">🍫 Chocolate</span>
+          <span class="food-no">🧅 Cebolla/Ajo</span>
+          <span class="food-no">☕ Cafeína</span>
+          <span class="food-no">🍄 Hongos</span>
+          <span class="food-no">🥛 Lácteos</span>
+          <span class="food-no">🌱 Hojas tomate</span>
+          <span class="food-no">🧂 Sal en exceso</span>
+        </div>
+      </div>
+      <div class="care-card">
+        <div class="care-icon">🧸</div>
+        <h3>Juguetes y ambiente</h3>
+        <p style="font-size:0.85rem;color:#777;line-height:1.6">
+          ✅ Madera natural sin barniz<br>
+          ✅ Cuerdas de algodón 100%<br>
+          ✅ Campanas de acero inoxidable<br>
+          ✅ Juguetes de forrajeo<br>
+          ✅ Barras de diferente grosor<br><br>
+          🚫 Plástico con piezas pequeñas<br>
+          🚫 Metales con zinc o plomo<br>
+          🚫 Nylon (se puede enredar)<br>
+          🚫 Ambientadores y humo
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ GALLERY ═══════════ -->
+<section class="gallery-section" id="galeria">
+  <p class="section-eyebrow">Galería real</p>
+  <h2 class="section-title">Nuestras aves<br>en <span>fotos reales</span></h2>
+  <div class="gallery-masonry">
+    <div class="gallery-item" onclick="openLightbox('agapornis.jpg')">
+      <img src="agapornis.jpg" alt="Agapornis">
+      <div class="gallery-caption">💚 Agapornis · Múltiples mutaciones</div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox('kikk.jpg')">
+      <img src="kikk.jpg" alt="Ave">
+      <div class="gallery-caption">🦜 Ave exótica</div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox('catatuablanca.jpg')">
+      <img src="catatuablanca.jpg" alt="Cacatúa blanca">
+      <div class="gallery-caption">👑 Cacatúa blanca</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ NAMES ═══════════ -->
+<section class="names-section" id="nombres">
+  <div class="names-inner">
+    <p class="section-eyebrow">Inspiración</p>
+    <h2 class="section-title">Nombres para<br>tu nueva compañera</h2>
+    <div class="names-columns">
+      <div class="names-group">
+        <h4>🐤 Ninfas & Pequeñas</h4>
+        <span class="name-item">Kiwi</span><span class="name-item">Tango</span><span class="name-item">Nube</span><span class="name-item">Miel</span><span class="name-item">Lua</span><span class="name-item">Canela</span><span class="name-item">Zafiro</span><span class="name-item">Perlita</span><span class="name-item">Chispa</span><span class="name-item">Sol</span><span class="name-item">Coco</span><span class="name-item">Bibi</span>
+      </div>
+      <div class="names-group">
+        <h4>💚 Agapornis</h4>
+        <span class="name-item">Verde</span><span class="name-item">Turco</span><span class="name-item">Jade</span><span class="name-item">Pistacho</span><span class="name-item">Mochi</span><span class="name-item">Pesto</span><span class="name-item">Clover</span><span class="name-item">Esme</span><span class="name-item">Lima</span>
+      </div>
+      <div class="names-group">
+        <h4>🦜 Loros & Grandes</h4>
+        <span class="name-item">Ícaro</span><span class="name-item">Aura</span><span class="name-item">Atlas</span><span class="name-item">Maya</span><span class="name-item">Orfeo</span><span class="name-item">Rubí</span><span class="name-item">Tempestad</span><span class="name-item">Ébano</span><span class="name-item">Kala</span>
+      </div>
+      <div class="names-group">
+        <h4>✨ Creativos & Únicos</h4>
+        <span class="name-item">Picasso</span><span class="name-item">Mozart</span><span class="name-item">Pixel</span><span class="name-item">Ember</span><span class="name-item">Yoshi</span><span class="name-item">Frida</span><span class="name-item">Ziggy</span><span class="name-item">Matcha</span><span class="name-item">Chai</span>
+      </div>
+    </div>
+    <p class="names-tip">💡 Tip: elegí nombres cortos con vocales abiertas (a, e, o) — los loros los repiten con más facilidad</p>
+  </div>
+</section>
+
+<!-- ═══════════ REGISTRO ═══════════ -->
+<section class="registro-section" id="registro">
+  <p class="section-eyebrow">Asesoría personalizada</p>
+  <h2 class="section-title" style="margin-bottom:2rem">Consultá con<br><span>nuestra IA</span></h2>
+  <div class="form-card">
+    <div class="form-group">
+      <label class="form-label">Nombre completo</label>
+      <input type="text" class="form-input" id="f_nombre" placeholder="Tu nombre">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Correo electrónico</label>
+      <input type="email" class="form-input" id="f_email" placeholder="correo@ejemplo.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tu nivel de experiencia</label>
+      <select class="form-select" id="f_nivel">
+        <option value="">Seleccioná...</option>
+        <option value="principiante">🟢 Principiante – Nunca tuve un ave</option>
+        <option value="intermedio">🟡 Intermedio – Tengo o tuve aves pequeñas</option>
+        <option value="avanzado">🟠 Avanzado – Experiencia con loros</option>
+        <option value="experto">🔴 Experto – Manejo aves grandes</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">¿Qué ave te interesa?</label>
+      <input type="text" class="form-input" id="f_ave" placeholder="Ej: ninfa, conuro, yaco...">
+    </div>
+    <button class="btn-submit" onclick="submitForm()">Recibir asesoría IA →</button>
+    <div class="form-feedback" id="f_feedback"></div>
+    <div class="ia-box" id="f_ia">
+      <div class="ia-box-label">🤖 Consejo IA personalizado</div>
+      <p id="f_ia_text"></p>
+    </div>
+    <div class="contact-info" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e8e0d5; text-align: center;">
+      <p style="color: #999; font-size: 0.85rem; margin-bottom: 0.5rem;">📞 También puedes contactarnos:</p>
+      <p style="color: #4a7a4e; font-size: 1.1rem; font-weight: 600;">+54 (11) 2345-6789</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ VETERINARIO SECCIÓN ═══════════ -->
+<section class="registro-section" id="veterinario" style="background: linear-gradient(180deg, var(--cream) 0%, #f1f8e9 100%); border-radius: 40px; margin-top: 3rem;">
+  <p class="section-eyebrow">Asesoría especializada</p>
+  <h2 class="section-title" style="margin-bottom:2rem">¿Necesitas orientación<br>de <span>cuidados para tu ave?</span></h2>
+  <p style="text-align: center; color: #666; font-size: 1rem; margin-bottom: 2rem; line-height: 1.6;">Solicita información con un veterinario exótico especializado que te brindará asesoría profesional y personalizada para la salud y bienestar de tu compañero alado.</p>
+  <div class="form-card">
+    <div class="form-group">
+      <label class="form-label">Nombre completo</label>
+      <input type="text" class="form-input" id="v_nombre" placeholder="Tu nombre">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Correo electrónico</label>
+      <input type="email" class="form-input" id="v_email" placeholder="correo@ejemplo.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Teléfono de contacto</label>
+      <input type="tel" class="form-input" id="v_telefono" placeholder="+54 (XXX) XXX-XXXX">
+    </div>
+    <div class="form-group">
+      <label class="form-label">¿Qué ave tienes o deseas tener?</label>
+      <input type="text" class="form-input" id="v_ave" placeholder="Ej: ninfa, conuro, yaco...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Describe la consulta o problema</label>
+      <textarea class="form-input" id="v_consulta" placeholder="Cuéntanos qué ayuda necesitas..." style="min-height: 100px; resize: vertical;"></textarea>
+    </div>
+    <button class="btn-submit" onclick="submitVetForm()">Agendar consulta con veterinario →</button>
+    <div class="form-feedback" id="v_feedback"></div>
+    <div class="ia-box" id="v_confirmacion">
+      <div class="ia-box-label">✅ Solicitud registrada</div>
+      <p id="v_confirmacion_text"></p>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<footer>
+  🌿 <span>Alas Exóticas</span> — Crianza ética y responsable · Todas las aves merecen amor, espacio y cuidados especializados 🦜
+</footer>
+
+<script>
+// ═══ BIRD DATA ═══
+const birdData = {
+  1: [
+    {
+      id: 'canario',
+      name: 'Canario',
+      subtitle: 'Serinus canaria domestica',
+      emoji: '🐤',
+      img: 'canario.jpg',
+      img2: '',
+      desc: 'El canario es el punto de entrada perfecto al mundo de las aves. Su canto melodioso llena el hogar de alegría y su cuidado es sencillo. Más enfocado en la observación que la interacción directa, es ideal para quienes buscan compañía sonora sin grandes demandas.',
+      mutations: ['Amarillo clásico', 'Rojo (factor rojo)', 'Blanco', 'Mosaico', 'Gloster (con copete)', 'Jaspeado'],
+      stats: { vida: '10–15 años', tamaño: '12–20 cm', nivel: 'Muy fácil', sonido: 'Canto melodioso' },
+      tip: '🎵 El macho es el gran cantor. Para fomentarlo, exponlo a grabaciones de machos de su especie. Necesita buena iluminación natural y protección de corrientes de aire.'
+    },
+    {
+      id: 'periquito',
+      name: 'Periquito australiano',
+      subtitle: 'Melopsittacus undulatus',
+      emoji: '🐤',
+      img: 'periquito.webp',
+      img2: '',
+      desc: 'Alegre, sociable y adaptable: el periquito australiano es uno de los loros más populares del mundo. Puede aprender a hablar, ama los juguetes y se sociabiliza fácilmente con personas. Perfecto para quienes buscan interacción con su primera ave.',
+      mutations: ['Verde (ancestral)', 'Azul', 'Lutino (amarillo, ojos rojos)', 'Albino (blanco, ojos rojos)', 'Arlequín (manchado)', 'Opalino', 'Spangle (alas claras)'],
+      stats: { vida: '5–10 años', tamaño: '18–20 cm', nivel: 'Fácil', sonido: 'Charlatán' },
+      tip: '🗣️ Son capaces de imitar palabras si se trabajan desde pequeños. Un periquito solitario necesita mucha interacción humana; de lo contrario, es mejor tenerlo en pareja.'
+    },
+    {
+      id: 'diamante',
+      name: 'Diamante Mandarín',
+      subtitle: 'Taeniopygia guttata',
+      emoji: '🐤',
+      img: 'diamante.jpg',
+      img2: '',
+      desc: 'El diamante mandarín es un ave estática y exquisita, más para admirar que para manipular. Vive en pareja o grupo, es muy activo dentro de su jaula y produce sonidos suaves. Ideal para quienes no quieren una ave que salga de la jaula.',
+      mutations: ['Gris (ancestral)', 'Blanco', 'Beige', 'Mascarado', 'Pecho negro', 'Pingüino'],
+      stats: { vida: '5–7 años', tamaño: '10–11 cm', nivel: 'Fácil', sonido: 'Suave, melodioso' },
+      tip: '💕 Siempre en pareja. Son aves muy sociales entre ellas mismas. Asegurate de que la jaula tenga espacio para volar horizontalmente.'
+    }
+  ],
+  2: [
+    {
+      id: 'ninfa',
+      name: 'Ninfa (Cacatúa ninfa)',
+      subtitle: 'Nymphicus hollandicus',
+      emoji: '🐦',
+      img: 'kiropaseo.jpg',
+      img2: 'ninfa.jpg',
+      desc: 'La ninfa es el equilibrio perfecto del mundo de las aves: cariñosa sin ser dependiente, inteligente sin ser destructiva, y vocal sin ser estridente. Es la favorita de los criadores intermedios por su carácter tranquilo y su capacidad de formar vínculos profundos con sus humanos.',
+      mutations: ['Ancestral (gris)', 'Lutina (amarilla, mejillas naranjas)', 'Perlada (patrón de puntitos)', 'Cara blanca (sin mejillas)', 'Canela (café claro)', 'Albina (blanca completa)', 'Arlequín (manchas irregulares)'],
+      stats: { vida: '15–25 años', tamaño: '30–33 cm', nivel: 'Intermedio', sonido: 'Silbidos y melodías' },
+      tip: '🎶 Las ninfas macho silban canciones completas. Repite siempre las mismas melodías y las aprenderán en semanas. Aman los baños de agua tibia y explorar el hombro de su humano. El perejil fresco es uno de sus snacks favoritos.'
+    },
+    {
+      id: 'agapornis',
+      name: 'Agapornis (Inseparables)',
+      subtitle: 'Agapornis spp.',
+      emoji: '🐦',
+      img: 'agapornis.jpg',
+      img2: '',
+      desc: 'El agapornis es un ave de emociones intensas: se apegarán fuertemente a su compañero (humano o ave) y son muy celosos de su atención. Requieren socialización desde pequeños para ser dóciles con personas. Su variedad de mutaciones los hace uno de los más hermosos del mercado.',
+      mutations: ['Roseicollis verde', 'Roseicollis azul', 'Roseicollis lutino', 'Roseicollis cara blanca', 'Fischeri verde/naranja', 'Personatus (cara negra)'],
+      stats: { vida: '10–15 años', tamaño: '13–17 cm', nivel: 'Intermedio', sonido: 'Chillones, activos' },
+      tip: '💚 Evitá las jaulas redondas — les generan estrés. Si vas a tener uno solo, necesitará mucha interacción diaria. Son territoriales: presentá aves nuevas en territorio neutral.'
+    },
+    {
+      id: 'cotorra',
+      name: 'Cotorra Argentina',
+      subtitle: 'Myiopsitta monachus',
+      emoji: '🐦',
+      img: 'cotorra.jpg',
+      img2: '',
+      desc: 'La cotorra argentina es inteligente, vocal y con mucho carácter. Puede aprender palabras y es muy activa. Sin embargo, tiende a ser territorial y ruidosa, requiriendo un manejo constante para domesticarla correctamente.',
+      mutations: ['Verde (ancestral)', 'Azul', 'Lutino', 'Albino'],
+      stats: { vida: '15–20 años', tamaño: '29 cm', nivel: 'Intermedio-alto', sonido: 'Muy ruidosa' },
+      tip: '⚠️ Son aves de colonia en la naturaleza, muy inteligentes pero también muy ruidosas. Necesitan mucho espacio y estimulación mental. No son ideales para departamentos pequeños.'
+    }
+  ],
+  3: [
+    {
+      id: 'canuro',
+      name: 'Conuro (Sun Conure y variantes)',
+      subtitle: 'Aratinga solstitialis / Pyrrhura spp.',
+      emoji: '🦜',
+      img: 'conuro.jpg',
+      img2: '',
+      desc: 'Los conuros son loros de tamaño mediano con personalidades enormes. El Conuro del Sol es famoso por sus colores explosivos y su amor por el juego, aunque también por su nivel de ruido. El Green Cheek es más tranquilo y viene en mutaciones preciosas.',
+      mutations: ['Sun conure (naranja/amarillo)', 'Jenday', 'Green cheek normal', 'Green cheek piña (pineapple)', 'Green cheek turquesa', 'Green cheek canela'],
+      stats: { vida: '20–30 años', tamaño: '25–30 cm', nivel: 'Avanzado', sonido: 'Muy gritón' },
+      tip: '🔊 El Conuro del Sol puede ser muy ruidoso — no recomendado para departamentos con vecinos sensibles. El Green Cheek es la alternativa silenciosa. Ambos necesitan mínimo 4 horas de interacción diaria.'
+    },
+    {
+      id: 'amazona',
+      name: 'Loro Amazónico',
+      subtitle: 'Amazona spp.',
+      emoji: '🦜',
+      img: 'loroamazonico.webp',
+      img2: '',
+      desc: 'Las amazonas son loros grandes con un talento excepcional para el habla y el canto. Con personalidades fuertes y cambios de humor marcados (especialmente en época reproductiva), requieren criadores con experiencia y mucha paciencia. Son aves para toda la vida.',
+      mutations: ['Frente azul (A. aestiva)', 'Frente amarilla (A. oratrix)', 'Corona lila (A. finschi)', 'Nuca lilac (A. amazonica)'],
+      stats: { vida: '40–60 años', tamaño: '30–45 cm', nivel: 'Avanzado', sonido: 'Habladores y cantores' },
+      tip: '🦜 Las amazonas pueden volverse agresivas durante la época de cría. Es fundamental la socialización constante y el entrenamiento con refuerzo positivo. Son un compromiso de décadas.'
+    },
+    {
+      id: 'eclecto',
+      name: 'Loro Eclecto',
+      subtitle: 'Eclectus roratus',
+      emoji: '🦜',
+      img: 'ecleto.jpg',
+      img2: '',
+      desc: 'El loro eclecto es famoso por su dimorfismo sexual extremo: machos y hembras se ven tan diferentes que durante mucho tiempo se creyó que eran especies distintas. Necesita una dieta muy específica con frutas frescas y verduras.',
+      mutations: ['Macho: verde brillante + pico naranja', 'Hembra: rojo + azul + pico negro'],
+      stats: { vida: '30–50 años', tamaño: '35–42 cm', nivel: 'Avanzado', sonido: 'Vocal, moderado' },
+      tip: '🌈 El eclecto tiene necesidades nutricionales específicas. Una dieta alta en frutas frescas y baja en semillas procesadas es fundamental. Son sensibles al estrés y necesitan rutinas estables.'
+    }
+  ],
+  4: [
+    {
+      id: 'yaco',
+      name: 'Yaco (Loro Gris Africano)',
+      subtitle: 'Psittacus erithacus',
+      emoji: '🦜',
+      img: 'Yaco.jpg',
+      img2: '',
+      desc: 'El yaco es considerado el loro más inteligente del mundo, con capacidades cognitivas comparables a las de un niño de 5 años. Su habilidad para el habla es extraordinaria — no solo imita, sino que comprende el contexto. Es un compromiso de vida total.',
+      mutations: ['Congo (el más grande, cola roja brillante)', 'Timneh (más pequeño, cola granate oscura)'],
+      stats: { vida: '50–80 años', tamaño: '33 cm', nivel: 'Experto total', sonido: 'Hablador extraordinario' },
+      tip: '🧠 Los yacos son propensos a la depresión y el arranque de plumas si no reciben suficiente estimulación mental. Necesitan 4+ horas de interacción, juguetes rotativos y rutinas estables. Son animales de una sola persona.'
+    },
+    {
+      id: 'guacamayo',
+      name: 'Guacamayo',
+      subtitle: 'Ara spp.',
+      emoji: '👑',
+      img: 'guaca.webp',
+      img2: '',
+      desc: 'El guacamayo es el rey de las aves de compañía: enorme, colorido, inteligente y completamente absorbente. Requiere jaulas gigantes, juguetes que destruirá diariamente, enormes cantidades de atención y una dieta cuidadosa. Son aves para personas con experiencia y espacio.',
+      mutations: ['Azul y amarillo (A. ararauna)', 'Rojo/Scarlet (A. macao)', 'Verde militar (A. militaris)', 'Jacinto (Anodorhynchus hyacinthinus)'],
+      stats: { vida: '60–100 años', tamaño: '75–100 cm', nivel: '¡Experto!', sonido: 'Extremadamente ruidoso' },
+      tip: '⚠️ Un guacamayo puede morderte con la fuerza de 300 kg/cm². El compromiso es para toda tu vida y la de tus hijos. Necesitan volares libres supervisados, destructibles diarios y veterinario avícola especializado.'
+    },
+    {
+      id: 'cacatua',
+      name: 'Cacatúa',
+      subtitle: 'Cacatua spp.',
+      emoji: '👑',
+      img: 'catatuagrande.jpg',
+      img2: '',
+      desc: 'La cacatúa es la más dependiente emocionalmente de todas las aves. Si no reciben atención constante pueden desarrollar comportamientos estereotipados graves como el arranque de plumas. Son dramáticas, expresivas y absolutamente encantadoras — para quienes pueden dedicarles el tiempo necesario.',
+      mutations: ['Alba (blanca pura)', 'Galerita (cresta amarilla)', 'Molucca (rosada)', 'Cacatúa ninfa/cockatiel (la pequeña)'],
+      stats: { vida: '40–70 años', tamaño: '40–60 cm', nivel: 'Experto', sonido: 'Gritadora intensa' },
+      tip: '💔 Las cacatúas son llamadas "aves de rescate en espera" porque muchos dueños no comprenden su nivel de necesidad emocional. No son para quien trabaje todo el día fuera del hogar sin alternativas de enriquecimiento.'
+    }
+  ]
+};
+
+// ═══ BUILD PANELS ═══
+function buildPanel(level) {
+  const birds = birdData[level];
+  const tabsEl = document.getElementById(`tabs-${level}`);
+  const birdsEl = document.getElementById(`birds-${level}`);
+
+  tabsEl.innerHTML = birds.map((b, i) => `
+    <button class="bird-tab ${i===0?'active':''}" onclick="showBird(${level}, '${b.id}', this)">${b.emoji} ${b.name.split(' ')[0]}</button>
+  `).join('');
+
+  birdsEl.innerHTML = birds.map((b, i) => `
+    <div class="bird-detail ${i===0?'show':''}" id="bird-${level}-${b.id}">
+      <div class="bird-layout">
+        <div class="bird-image-stack">
+          <img class="bird-img-main" src="${b.img}" alt="${b.name}" onerror="this.src='https://placehold.co/600x450/d9e6d4/4a7a4e?text=${encodeURIComponent(b.name)}'">
+          ${b.img2 ? `<img class="bird-img-float" src="${b.img2}" alt="${b.name}" onerror="this.style.display='none'">` : ''}
+        </div>
+        <div class="bird-text">
+          <h2>${b.name}</h2>
+          <p class="bird-subtitle">${b.subtitle}</p>
+          <p class="bird-desc">${b.desc}</p>
+          <div class="info-pills">
+            <div class="info-pill"><span class="pill-icon">⏳</span><span class="pill-label">Vida</span><span class="pill-value">${b.stats.vida}</span></div>
+            <div class="info-pill"><span class="pill-icon">📏</span><span class="pill-label">Tamaño</span><span class="pill-value">${b.stats.tamaño}</span></div>
+            <div class="info-pill"><span class="pill-icon">📊</span><span class="pill-label">Nivel</span><span class="pill-value">${b.stats.nivel}</span></div>
+            <div class="info-pill"><span class="pill-icon">🔊</span><span class="pill-label">Sonido</span><span class="pill-value">${b.stats.sonido}</span></div>
+          </div>
+          <p class="mutations-title">Mutaciones y variedades</p>
+          <div class="mutations-grid">
+            ${b.mutations.map(m => `<span class="mutation-chip">${m}</span>`).join('')}
+          </div>
+          <div class="tip-box">${b.tip}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+[1,2,3,4].forEach(buildPanel);
+
+// ═══ SELECT LEVEL ═══
+let currentLevel = null;
+
+function selectLevel(level) {
+  const panel = document.getElementById(`panel-${level}`);
+  const card = document.querySelector(`.level-card[data-level="${level}"]`);
+
+  if (currentLevel === level) {
+    panel.classList.remove('open');
+    card.classList.remove('active');
+    currentLevel = null;
+    return;
+  }
+
+  // Close all
+  [1,2,3,4].forEach(l => {
+    document.getElementById(`panel-${l}`).classList.remove('open');
+    document.querySelector(`.level-card[data-level="${l}"]`).classList.remove('active');
+  });
+
+  panel.classList.add('open');
+  card.classList.add('active');
+  currentLevel = level;
+
+  setTimeout(() => {
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 100);
+}
+
+function showBird(level, birdId, btn) {
+  document.querySelectorAll(`#tabs-${level} .bird-tab`).forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll(`#birds-${level} .bird-detail`).forEach(d => d.classList.remove('show'));
+  const target = document.getElementById(`bird-${level}-${birdId}`);
+  if (target) target.classList.add('show');
+}
+
+// ═══ LIGHTBOX ═══
+function openLightbox(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
+
+// ═══ STICKY NAV ═══
+const nav = document.getElementById('stickyNav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > window.innerHeight * 0.8) nav.classList.add('visible');
+  else nav.classList.remove('visible');
+});
+
+// ═══ FLOATING FEATHERS ═══
+const hero = document.querySelector('.hero');
+const feathers = ['🪶', '✨', '🌿'];
+for(let i = 0; i < 12; i++) {
+  const f = document.createElement('div');
+  f.className = 'feather';
+  f.textContent = feathers[i % feathers.length];
+  f.style.left = Math.random() * 100 + '%';
+  f.style.animationDuration = (8 + Math.random() * 12) + 's';
+  f.style.animationDelay = (Math.random() * 10) + 's';
+  hero.appendChild(f);
+}
+
+// ═══ FORM ═══
+let registros = [];
+const iaConsejos = {
+  principiante: {
+    ninfa: '🐦 Para una ninfa siendo principiante: empezá con un manual de cría básico. La ninfa es perfecta para dar el salto al nivel 2. Conseguí la jaula antes de traerla a casa.',
+    canario: '🐤 El canario es tu mejor opción. Solo necesitás jaula, mezcla de semillas de calidad y fruta fresca. Sin manipulación directa al principio.',
+    default: '🌱 Como principiante, te recomendamos empezar con canario o periquito australiano. Son las aves más forgiving para quienes se inician.'
+  },
+  intermedio: {
+    ninfa: '🐦 ¡Excelente elección! La ninfa es ideal para tu nivel. Podés trabajarla para que aprenda silbidos y se suba a tu mano. Recompensas con mijo y mucha paciencia.',
+    agapornis: '💚 El agapornis es intenso pero hermoso. Sociabilizalo desde pequeño y conseguilo de un criador de confianza. Necesita compañía o mucha atención tuya.',
+    default: '🟡 Para tu nivel intermedio, la ninfa o el agapornis son opciones perfectas. Hay una gran comunidad de criadores con excelente asesoría.'
+  },
+  avanzado: {
+    conuro: '🦜 El conuro verde mejilla es la mejor entrada al nivel avanzado. Es jugador, cariñoso y más silencioso que el Sun conure. Necesita 3-4 horas de interacción diaria.',
+    amazona: '🦜 Las amazonas son aves de décadas. Verificá siempre que tengan certificación CITES y que vengan de criadores responsables.',
+    default: '🟠 Para avanzados, el conuro o una amazona joven son excelentes. Aseguráte de tener un veterinario avícola de confianza antes de adquirirla.'
+  },
+  experto: {
+    yaco: '🧠 El yaco requiere enriquecimiento cognitivo diario, rutinas estables y mucha paciencia. Es el nivel más alto de compromiso pero también el más gratificante.',
+    guacamayo: '👑 El guacamayo necesita espacio real. Jaulas de mínimo 1.5m, madera destructible diaria, vuelo supervisado y años de socialización.',
+    default: '🔴 En el nivel experto, el yaco y la cacatúa son los reyes. Ambos son compromisos de toda la vida. ¡Felicitaciones por llegar hasta acá!'
+  }
+};
+
+function getIAConsejo(nivel, ave) {
+  const n = nivel || 'principiante';
+  const a = (ave || '').toLowerCase();
+  const grupo = iaConsejos[n] || iaConsejos.principiante;
+  for(const key of Object.keys(grupo)) {
+    if(key !== 'default' && a.includes(key)) return grupo[key];
+  }
+  return grupo.default;
+}
+
+function submitForm() {
+  const nombre = document.getElementById('f_nombre').value.trim();
+  const email = document.getElementById('f_email').value.trim();
+  const nivel = document.getElementById('f_nivel').value;
+  const ave = document.getElementById('f_ave').value.trim();
+  const fb = document.getElementById('f_feedback');
+  const ia = document.getElementById('f_ia');
+  const iaText = document.getElementById('f_ia_text');
+
+  fb.className = 'form-feedback';
+  ia.className = 'ia-box';
+
+  let errores = [];
+  if(nombre.length < 3) errores.push('Nombre muy corto');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errores.push('Correo inválido');
+  if(!nivel) errores.push('Seleccioná tu nivel');
+
+  if(errores.length) {
+    fb.textContent = '❌ ' + errores.join(' · ');
+    fb.classList.add('error');
+    return;
+  }
+
+  const reg = { id: Date.now(), nombre, email, nivel, ave, fecha: new Date().toLocaleString() };
+  registros.push(reg);
+
+  fb.textContent = `✅ ¡Gracias, ${nombre}! Tu consulta fue registrada.`;
+  fb.classList.add('success');
+
+  iaText.textContent = getIAConsejo(nivel, ave);
+  ia.classList.add('show');
+
+  document.getElementById('f_nombre').value = '';
+  document.getElementById('f_email').value = '';
+  document.getElementById('f_nivel').value = '';
+  document.getElementById('f_ave').value = '';
+}
+
+function submitVetForm() {
+  const nombre = document.getElementById('v_nombre').value.trim();
+  const email = document.getElementById('v_email').value.trim();
+  const telefono = document.getElementById('v_telefono').value.trim();
+  const ave = document.getElementById('v_ave').value.trim();
+  const consulta = document.getElementById('v_consulta').value.trim();
+  const fb = document.getElementById('v_feedback');
+  const confirmacion = document.getElementById('v_confirmacion');
+  const confirmacionText = document.getElementById('v_confirmacion_text');
+
+  fb.className = 'form-feedback';
+  confirmacion.className = 'ia-box';
+
+  let errores = [];
+  if(nombre.length < 3) errores.push('Nombre muy corto');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errores.push('Correo inválido');
+  if(!telefono) errores.push('Teléfono requerido');
+  if(!ave) errores.push('Especifica el ave');
+  if(consulta.length < 10) errores.push('Descripción muy corta');
+
+  if(errores.length) {
+    fb.textContent = 'Error: ' + errores.join(' · ');
+    fb.classList.add('error');
+    return;
+  }
+
+  const solicitud = { id: Date.now(), nombre, email, telefono, ave, consulta, fecha: new Date().toLocaleString() };
+  
+  fb.textContent = '✅ ¡Solicitud enviada! Nos contactaremos pronto.';
+  fb.classList.add('success');
+
+  confirmacionText.textContent = `Hola ${nombre}, hemos recibido tu solicitud de consulta sobre ${ave}. Un veterinario exótico especializado se pondrá en contacto contigo en breve al correo ${email} o al teléfono ${telefono}.`;
+  confirmacion.classList.add('show');
+
+  document.getElementById('v_nombre').value = '';
+  document.getElementById('v_email').value = '';
+  document.getElementById('v_telefono').value = '';
+  document.getElementById('v_ave').value = '';
+  document.getElementById('v_consulta').value = '';
+}
+
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
